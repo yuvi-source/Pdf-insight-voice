@@ -4,13 +4,13 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 import shutil
 import os
-from langchain.chat_models import ChatOpenAI
-from langchain.chains import RetrievalQA
-from langchain.chains.llm import LLMChain
-from langchain.chains.combine_documents.stuff import StuffDocumentsChain
-from langchain.prompts import PromptTemplate
+from langchain_openai import ChatOpenAI
+from langchain_classic.chains import RetrievalQA
+from langchain_classic.chains.llm import LLMChain
+from langchain_classic.chains.combine_documents.stuff import StuffDocumentsChain
+from langchain_core.prompts import PromptTemplate
 from langchain_community.document_loaders import PDFPlumberLoader
-from langchain.text_splitter import RecursiveCharacterTextSplitter
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.embeddings import HuggingFaceEmbeddings
 from langchain_community.vectorstores import FAISS
 import pickle
@@ -53,10 +53,9 @@ def ask_question(request: Request, question: str = Form(...)):
     llm = ChatOpenAI(
         model="tinyllama-1.1b-chat-v1.0",
         temperature=0.7,
-        openai_api_base=os.environ.get("OPENAI_API_BASE", "http://localhost:1234/v1"),
-        openai_api_key=os.environ.get("OPENAI_API_KEY", "lm-studio"),
-        request_timeout=60,
-        verbose=True
+        base_url=os.environ.get("OPENAI_API_BASE", "http://localhost:1234/v1"),
+        api_key=os.environ.get("OPENAI_API_KEY", "lm-studio"),
+        timeout=60,
     )
     prompt = """
 You are a domain expert assistant.
